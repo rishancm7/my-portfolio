@@ -1,22 +1,26 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { about, skills, email, projects, socials } from './data'
 
 function App() {
-  const about = 'I build fast, accessible websites with React.'
-  const skills = ['React', 'JavaScript', 'HTML & CSS', 'Git']
-  const email = 'mrishancm@gmail.com'
-  const projects = [
-  { id: 1, title: 'Weather App', description: 'Live weather from an API.', link: 'https://github.com/you/weather' },
-  { id: 2, title: 'Todo App', description: 'Add, complete and delete tasks.', link: 'https://github.com/you/todo' },
-]
 
 
-  const [dark, setDark] = useState(false)
+
+  const [dark, setDark] = useState(() => localStorage.getItem('dark') === 'true')
+
+useEffect(() => {
+  localStorage.setItem('dark', dark)
+}, [dark])
 
   
     return (
   <div className={dark ? 'dark' : ''}>
     <main className="mx-auto min-h-screen max-w-2xl p-8 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
       <header className="mb-8 flex items-center justify-between">
+        <img
+  src="/me.jpg"
+  alt="Portrait of Rishan"
+  className="mb-3 h-20 w-20 rounded-full object-cover"
+/>
         <div>
           <h1 className="text-4xl font-bold">MUHAMMAD RISHAN CM</h1>
           <p className="text-gray-600 dark:text-gray-400">FullStack Developer</p>
@@ -80,10 +84,19 @@ function App() {
   >
     {email}
   </a>
+  <ul className="mt-3 flex gap-4">
+  {socials.map(s => (
+    <li key={s.name}>
+      <a href={s.url} target="_blank" rel="noreferrer" className="underline">
+        {s.name}
+      </a>
+    </li>
+  ))}
+</ul>
 </section>
 
 <footer className="border-t border-gray-300 pt-4 text-sm text-gray-500 dark:border-gray-700">
-  © {new Date().getFullYear()} Your Name
+  © {new Date().getFullYear()} MUHAMMAD RISHAN CM
 </footer>
 
 
