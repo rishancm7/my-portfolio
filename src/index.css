@@ -1,3 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Unbounded:wght@700;800&display=swap');
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-sans: 'Instrument Sans', sans-serif;
+  --font-display: 'Unbounded', sans-serif;
+  --color-ink: #12082e;
+  --color-paper: #ece9ff;
+  --color-accent: #5b2bff;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); }
+section[id] { scroll-margin-top: 64px; }
+:focus-visible { outline: 3px solid #ff6fa5; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
